@@ -13,6 +13,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
+import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 
 const {height: screenHeight} = Dimensions.get('window');
 
@@ -34,6 +35,7 @@ const MyWardrobeScreen = () => {
   const [showDressSubFilters, setShowDressSubFilters] = useState(false);
   const [skuList, setSkuList] = useState<SKUItem[]>([]);
   const [loading, setLoading] = useState(false);
+  const tabBarHeight = useBottomTabBarHeight();
 
   const fetchSKUDetails = async () => {
     setLoading(true);
@@ -169,7 +171,7 @@ const MyWardrobeScreen = () => {
                       resizeMode="contain"
                     />
                   </View>
-                  <Text style={styles.filterLabel}>{item.label}</Text>
+                 <View style={{ backgroundColor: 'rgba(0,0,0,0.2)', padding: 4, borderRadius: 2}}> <Text style={styles.filterLabel}>{item.label}</Text> </View>
                 </TouchableOpacity>
               ))}
             </ScrollView>
